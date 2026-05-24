@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nylor — Agence Web Nouvelle-Calédonie</title>
+<meta name="description" content="Nylor crée des sites web modernes, rapides et efficaces pour les entreprises de Nouvelle-Calédonie. Devis gratuit sous 48h.">
+<meta name="theme-color" content="#FF6B6B">
+<link rel="canonical" href="https://nylordigital.com/">
+
+<!-- Preconnect for fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Critical inline CSS (prevents FOUC + CLS) -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:#0F172A;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+h1,h2,h3,h4{font-family:'Space Grotesk','DM Sans',sans-serif;font-weight:700;line-height:1.2;color:#0F172A}
+img,svg{display:block;max-width:100%;height:auto}
+#loader{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+#loader.gone{opacity:0;pointer-events:none}
+.skip-link{position:absolute;top:-80px;left:0;background:#0F172A;color:#fff;padding:12px 20px;border-radius:0 0 12px 0;text-decoration:none;font-weight:600;z-index:99999;transition:top .2s}
+.skip-link:focus{top:0}
+</style>
+
+<!-- Fonts (async load) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Dancing+Script:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Dancing+Script:wght@700&display=swap"></noscript>
+
+<!-- Main stylesheet -->
+<link rel="preload" as="style" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Deferred JS -->
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">
+    <svg class="loader-svg" width="64" height="64" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="34" height="34" rx="11" fill="none" stroke="url(#lgl)" stroke-width="2"/>
+      <path d="M13 28V12L27 28V12" stroke="url(#lgl)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <defs><linearGradient id="lgl" x1="3" y1="3" x2="37" y2="37"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FF8E53"/></linearGradient></defs>
+    </svg>
+    <div class="loader-text"><span>N</span><span>Y</span><span>L</span><span>O</span><span>R</span></div>
+  </div>
+</div>
+
+<div id="ptrans" aria-hidden="true"><div id="ptrans-text">Nylor</div></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="dots" aria-hidden="true"></div>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Navigation principale">
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo" aria-label="Nylor — Accueil">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="34" height="34" rx="11" fill="url(#lg0)"/>
+        <path d="M13 28V12L27 28V12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="lg0" x1="3" y1="3" x2="37" y2="37"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FF8E53"/></linearGradient></defs>
+      </svg>
+      <span>Nylor</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"        class="nl">Accueil</a>
+      <a href="services.html"     class="nl">Services</a>
+      <a href="realisations.html" class="nl">Réalisations</a>
+      <a href="abonnements.html"  class="nl">Abonnements</a>
+      <a href="contact.html"      class="nl">Contact</a>
+    </div>
+    <a href="contact.html" class="btn-c hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm mag"><span>Devis gratuit</span></a>
+    <button id="ham" class="ham" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mm"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</nav>
+
+<div id="mo" aria-hidden="true"></div>
+<div id="mm" aria-label="Menu mobile">
+  <div class="flex items-center justify-between mb-10">
+    <div class="flex items-center gap-2">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="11" fill="url(#lgm)"/><path d="M13 28V12L27 28V12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lgm" x1="3" y1="3" x2="37" y2="37"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FF8E53"/></linearGradient></defs></svg>
+      <span class="font-g text-xl font-bold">Nylor</span>
+    </div>
+    <button id="mmc" class="text-[var(--muted)] hover:text-[var(--dark)] p-1" aria-label="Fermer le menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  </div>
+  <nav aria-label="Menu mobile">
+    <ul class="flex flex-col gap-3">
+      <li><a href="index.html"        class="ml font-g text-2xl font-semibold text-[var(--muted)] hover:text-[var(--coral)] py-1">Accueil</a></li>
+      <li><a href="services.html"     class="ml font-g text-2xl font-semibold text-[var(--muted)] hover:text-[var(--coral)] py-1">Services</a></li>
+      <li><a href="realisations.html" class="ml font-g text-2xl font-semibold text-[var(--muted)] hover:text-[var(--coral)] py-1">Réalisations</a></li>
+      <li><a href="abonnements.html"  class="ml font-g text-2xl font-semibold text-[var(--muted)] hover:text-[var(--coral)] py-1">Abonnements</a></li>
+      <li><a href="contact.html"      class="ml font-g text-2xl font-semibold text-[var(--muted)] hover:text-[var(--coral)] py-1">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="mt-10">
+    <a href="contact.html" class="ml btn-c flex w-full py-3 rounded-full text-sm font-bold"><span>Demander un devis</span></a>
+    <div class="text-[var(--muted)] text-sm space-y-1 pt-4">
+      <p>📞 87 28 30</p>
+      <p>✉ nylordigital@gmail.com</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+
+<section class="page-hero">
+  <div class="fs fs-1" aria-hidden="true"></div>
+  <div class="fs fs-2" aria-hidden="true"></div>
+  <div class="fs fs-3" aria-hidden="true"></div>
+  <div class="fs fs-4" aria-hidden="true"></div>
+  <div class="fs fs-5" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-7">
+        <div class="rv" data-d="0"><span class="badge">Agence Web · Nouvelle-Calédonie</span></div>
+
+        <h1 class="mt-7">
+          <span class="block" data-split>Votre site web,</span>
+          <span class="block mt-1"><span id="tw" class="gt" data-words="votre vitrine.,votre force.,votre avenir.">votre vitrine.</span></span>
+        </h1>
+
+        <p class="text-lg md:text-xl max-w-xl mt-7 leading-relaxed rv text-[var(--muted)]" data-d="600">
+          Nylor crée des sites <span class="text-[var(--dark)] font-semibold">modernes, rapides et efficaces</span> pour les entreprises de Nouvelle-Calédonie. Du concept à la mise en ligne, on s'occupe de tout. 🌴
+        </p>
+
+        <div class="flex flex-wrap gap-4 mt-10 rv" data-d="720">
+          <a href="contact.html" class="btn-c mag px-8 py-4 rounded-full text-[15px]" data-cursor="Go!"><span>Démarrer mon projet →</span></a>
+          <a href="realisations.html" class="btn-d px-8 py-4 rounded-full text-[15px]">Voir nos réalisations</a>
+        </div>
+
+        <div class="flex flex-wrap mt-14 rv" data-d="860" role="list" aria-label="Statistiques clés">
+          <div role="listitem" class="st-col flex-1 min-w-[100px] pr-6 md:pr-10 py-1">
+            <div class="font-g text-4xl md:text-5xl font-bold gt flex items-end gap-1"><span class="cu" data-t="10">0</span><span>+</span></div>
+            <div class="text-[var(--muted)] text-sm mt-1 font-medium">Projets réalisés</div>
+          </div>
+          <div role="listitem" class="st-col flex-1 min-w-[100px] px-6 md:px-10 py-1">
+            <div class="font-g text-4xl md:text-5xl font-bold gt2 flex items-end gap-1"><span class="cu" data-t="100">0</span><span>%</span></div>
+            <div class="text-[var(--muted)] text-sm mt-1 font-medium">Satisfaction</div>
+          </div>
+          <div role="listitem" class="st-col flex-1 min-w-[100px] pl-6 md:pl-10 py-1">
+            <div class="font-g text-4xl md:text-5xl font-bold gt3 flex items-end gap-1"><span class="cu" data-t="48">0</span><span>h</span></div>
+            <div class="text-[var(--muted)] text-sm mt-1 font-medium">Réponse rapide</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-5 relative rv" data-d="400" aria-hidden="true">
+        <div class="absolute inset-0 rounded-3xl" style="background:linear-gradient(135deg,var(--yellow),var(--orange));transform:rotate(3deg) translate(-4px,-4px);opacity:.22"></div>
+        <div class="relative bw">
+          <div class="bw-bar"><div class="bw-dots"><span></span><span></span><span></span></div><div class="bw-url">paula.nc</div></div>
+          <div class="bw-body">
+            <div class="ec-header">
+              <span class="ec-logo">PAULA</span>
+              <div class="ec-nav"><span>Femme</span><span>Homme</span><span>Soldes</span></div>
+              <div class="ec-icons"><span class="ec-cart">🛒 2</span></div>
+            </div>
+            <div class="ec-hero"><span>Collection</span><h3>Été 2025</h3><div class="ec-btn">Découvrir →</div></div>
+            <div class="ec-products">
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Robe Lila</b><span>15 900 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Maillot</b><span>9 500 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Chapeau</b><span>5 200 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Sandales</b><span>12 000 F</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-item">Site Vitrine<span class="mq-dot"></span></div>
+    <div class="mq-item">E-Commerce<span class="mq-dot"></span></div>
+    <div class="mq-item">Optimisation SEO<span class="mq-dot"></span></div>
+    <div class="mq-item">Refonte Web<span class="mq-dot"></span></div>
+    <div class="mq-item">Identité Visuelle<span class="mq-dot"></span></div>
+    <div class="mq-item">Maintenance<span class="mq-dot"></span></div>
+    <div class="mq-item">Site Vitrine<span class="mq-dot"></span></div>
+    <div class="mq-item">E-Commerce<span class="mq-dot"></span></div>
+    <div class="mq-item">Optimisation SEO<span class="mq-dot"></span></div>
+    <div class="mq-item">Refonte Web<span class="mq-dot"></span></div>
+    <div class="mq-item">Identité Visuelle<span class="mq-dot"></span></div>
+    <div class="mq-item">Maintenance<span class="mq-dot"></span></div>
+  </div>
+</div>
+
+<section class="py-28" aria-labelledby="why-title">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="rv"><span class="badge">Pourquoi nous</span></div>
+      <h2 id="why-title" class="text-4xl md:text-5xl font-bold mt-5 rv" data-d="100">Pourquoi choisir <span class="gt">Nylor</span>&nbsp;?</h2>
+    </div>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <li class="card p-8 rv">
+        <div class="iw iw-c mb-6"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3 class="text-xl font-bold mb-3">Local & Disponible</h3>
+        <p class="text-[var(--muted)] text-sm leading-relaxed">Basés en Nouvelle-Calédonie, nous connaissons votre marché et sommes joignables rapidement.</p>
+      </li>
+      <li class="card p-8 rv" data-d="120">
+        <div class="iw iw-t mb-6"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <h3 class="text-xl font-bold mb-3">Livraison Rapide</h3>
+        <p class="text-[var(--muted)] text-sm leading-relaxed">De la conception à la mise en ligne, nous respectons les délais convenus.</p>
+      </li>
+      <li class="card p-8 rv" data-d="240">
+        <div class="iw iw-p mb-6"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg></div>
+        <h3 class="text-xl font-bold mb-3">Sur-Mesure</h3>
+        <p class="text-[var(--muted)] text-sm leading-relaxed">Chaque site est unique, conçu spécialement pour votre activité et vos objectifs.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="py-28" style="background:var(--bg2)" aria-labelledby="services-title">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
+      <div>
+        <div class="rv"><span class="badge badge-teal">Ce qu'on fait</span></div>
+        <h2 id="services-title" class="text-4xl md:text-5xl font-bold mt-4 rv" data-d="100">Tout ce dont vous avez besoin,<br><span class="gt">au même endroit</span></h2>
+      </div>
+      <a href="services.html" class="btn-d px-6 py-3 rounded-full text-sm rv" data-d="200">Voir tous les services →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="services.html" class="svc rv" data-d="0" aria-label="En savoir plus sur le site vitrine">
+        <div class="svc-inner">
+          <div class="mini-prev mp-vitrine" aria-hidden="true"><span>Boulangerie<br>Rivière</span><em></em><i></i></div>
+          <div class="iw iw-c mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></div>
+          <h3 class="text-xl font-bold mb-2">Site Vitrine</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">Identité web moderne pour présenter votre activité.</p>
+        </div>
+      </a>
+      <a href="services.html" class="svc rv" data-d="100" aria-label="En savoir plus sur le site e-commerce">
+        <div class="svc-inner">
+          <div class="mini-prev mp-ecom" aria-hidden="true"><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+          <div class="iw iw-t mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg></div>
+          <h3 class="text-xl font-bold mb-2">Site E-commerce</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">Boutique en ligne fluide, rapide et sécurisée.</p>
+        </div>
+      </a>
+      <a href="services.html" class="svc rv" data-d="200" aria-label="En savoir plus sur le référencement SEO">
+        <div class="svc-inner">
+          <div class="mini-prev mp-seo" aria-hidden="true"><b>🔍 boulangerie nouméa</b><div class="res res-1"><strong>boulangerie-riviere.nc</strong><em>★★★★★ Pain frais artisanal · Nouméa</em></div></div>
+          <div class="iw iw-y mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+          <h3 class="text-xl font-bold mb-2">Référencement SEO</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">Soyez trouvé sur Google par vos clients calédoniens.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-28" aria-labelledby="real-title">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="rv"><span class="badge badge-yellow">Aperçu visuel</span></div>
+      <h2 id="real-title" class="text-4xl md:text-5xl font-bold mt-5 rv" data-d="100">Voici ce qu'on peut <span class="gt">créer pour vous</span></h2>
+      <p class="text-lg mt-4 max-w-xl mx-auto rv text-[var(--muted)]" data-d="200">Des exemples concrets adaptés aux activités calédoniennes.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <article class="show-card rv-l" data-d="0">
+        <div class="show-card-label"><h3 class="font-g">Boutique <em class="font-script not-italic text-[var(--coral)] text-lg">Paula</em></h3><span class="show-card-tag tag-c">E-commerce</span></div>
+        <div class="bw mx-1.5 mb-1.5">
+          <div class="bw-bar"><div class="bw-dots"><span></span><span></span><span></span></div><div class="bw-url">boutique-paula.nc</div></div>
+          <div class="bw-body" style="background:#fff">
+            <div class="ec-header"><span class="ec-logo">PAULA</span><div class="ec-nav"><span>Femme</span><span>Homme</span><span>Soldes</span></div><div class="ec-icons"><span class="ec-cart">🛒 2</span></div></div>
+            <div class="ec-hero"><span>Nouvelle collection</span><h4>Été 2025</h4><div class="ec-btn">Découvrir →</div></div>
+            <div class="ec-products">
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Robe Lila</b><span>15 900 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Maillot</b><span>9 500 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Chapeau</b><span>5 200 F</span></div></div>
+              <div class="ec-prod"><div class="ec-prod-img"></div><div class="ec-prod-info"><b>Sandales</b><span>12 000 F</span></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="show-card rv-r" data-d="120">
+        <div class="show-card-label"><h3 class="font-g">Restaurant <em class="font-script not-italic text-[var(--coral)] text-lg">Le Baobab</em></h3><span class="show-card-tag tag-t">Site Vitrine</span></div>
+        <div class="bw mx-1.5 mb-1.5">
+          <div class="bw-bar"><div class="bw-dots"><span></span><span></span><span></span></div><div class="bw-url">lebaobab.nc</div></div>
+          <div class="bw-body" style="background:#fff">
+            <div class="rest-nav"><span class="rest-logo">LE BAOBAB</span><div class="rest-links"><span>Carte</span><span>Galerie</span><span>Réserver</span></div></div>
+            <div class="rest-hero"><div class="rest-hero-content"><p>Cuisine du Pacifique · Nouméa</p><h4>Saveurs d'ici</h4><span class="rest-hero-btn">📅 Réserver</span></div></div>
+            <div class="rest-menu">
+              <h5>Carte du jour</h5>
+              <div class="rest-item"><div><div class="rest-item-name">Carpaccio de thon</div><div class="rest-item-desc">huile coco, citron vert</div></div><div class="rest-item-price">2 200 F</div></div>
+              <div class="rest-item"><div><div class="rest-item-name">Bougna traditionnel</div><div class="rest-item-desc">poulet, igname</div></div><div class="rest-item-price">3 500 F</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="text-center mt-12 rv" data-d="200">
+      <a href="realisations.html" class="btn-c mag inline-flex px-8 py-4 rounded-full text-[15px] font-bold"><span>Voir toutes les réalisations →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="py-28" style="background:var(--bg2)" aria-labelledby="testi-title">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="rv"><span class="badge badge-purple">Témoignages</span></div>
+      <h2 id="testi-title" class="text-4xl md:text-5xl font-bold mt-5 rv" data-d="100">Ils nous ont fait <span class="gt3">confiance</span></h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <figure class="testi rv">
+        <blockquote><p>Une équipe à l'écoute, un site magnifique livré dans les temps. Nylor a vraiment compris notre activité et créé quelque chose qui nous ressemble.</p></blockquote>
+        <figcaption class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--coral),var(--orange))" aria-hidden="true">M</div>
+          <div class="testi-author-info"><b>Marc D.</b><span>Restaurateur · Nouméa</span></div>
+        </figcaption>
+      </figure>
+      <figure class="testi rv" data-d="120">
+        <blockquote><p>Mon e-commerce tourne parfaitement depuis 6 mois. Les ventes ont explosé grâce au SEO local. Je recommande à 100% !</p></blockquote>
+        <figcaption class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal2))" aria-hidden="true">S</div>
+          <div class="testi-author-info"><b>Sophie L.</b><span>Boutique en ligne · Dumbéa</span></div>
+        </figcaption>
+      </figure>
+      <figure class="testi rv" data-d="240">
+        <blockquote><p>Travail très professionnel, design moderne et site rapide. Nos patients trouvent toutes les infos en 2 clics maintenant.</p></blockquote>
+        <figcaption class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,var(--purple),var(--pink))" aria-hidden="true">P</div>
+          <div class="testi-author-info"><b>Dr. Patrick R.</b><span>Cabinet médical · Mont-Dore</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="cta-banner rv-z">
+      <h2>Prêt à passer<br>à la vitesse supérieure ?</h2>
+      <p>Discutons de votre projet — devis gratuit sous 48h, sans engagement.</p>
+      <div class="cta-banner-actions">
+        <a href="contact.html" class="btn-w mag px-8 py-4 rounded-full text-[15px]" data-cursor="Let's go!"><span>Démarrer →</span></a>
+        <a href="abonnements.html" class="px-8 py-4 rounded-full text-[15px] font-semibold text-white border border-white/40 hover:bg-white/10 transition-all">Voir les tarifs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="relative z-10 border-t border-[var(--border)]" style="background:var(--bg2)" aria-label="Pied de page">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="11" fill="url(#lgf)"/><path d="M13 28V12L27 28V12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lgf" x1="3" y1="3" x2="37" y2="37"><stop stop-color="#FF6B6B"/><stop offset="1" stop-color="#FF8E53"/></linearGradient></defs></svg>
+          <span class="font-g text-xl font-bold">Nylor</span>
+        </div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed">Donnez vie à votre présence en ligne. ✨<br>Agence web locale en Nouvelle-Calédonie.</p>
+      </div>
+      <nav aria-label="Services">
+        <h2 class="font-g font-bold text-xs uppercase tracking-widest text-[var(--muted)] mb-5">Services</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="services.html" class="hover:text-[var(--coral)]">Site Vitrine</a></li>
+          <li><a href="services.html" class="hover:text-[var(--coral)]">E-commerce</a></li>
+          <li><a href="services.html" class="hover:text-[var(--coral)]">Refonte Web</a></li>
+          <li><a href="services.html" class="hover:text-[var(--coral)]">SEO</a></li>
+          <li><a href="services.html" class="hover:text-[var(--coral)]">Maintenance</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Navigation secondaire">
+        <h2 class="font-g font-bold text-xs uppercase tracking-widest text-[var(--muted)] mb-5">Navigation</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="index.html" class="hover:text-[var(--coral)]">Accueil</a></li>
+          <li><a href="services.html" class="hover:text-[var(--coral)]">Services</a></li>
+          <li><a href="realisations.html" class="hover:text-[var(--coral)]">Réalisations</a></li>
+          <li><a href="abonnements.html" class="hover:text-[var(--coral)]">Abonnements</a></li>
+          <li><a href="contact.html" class="hover:text-[var(--coral)]">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="font-g font-bold text-xs uppercase tracking-widest text-[var(--muted)] mb-5">Contact</h2>
+        <ul class="space-y-3 text-sm text-[var(--muted)]">
+          <li><a href="tel:872830" class="hover:text-[var(--coral)]">📞 87 28 30</a></li>
+          <li><a href="mailto:nylordigital@gmail.com" class="hover:text-[var(--coral)]">✉ nylordigital@gmail.com</a></li>
+          <li>📍 Nouvelle-Calédonie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-[var(--border)] py-6">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted)]">
+      <span>© 2025 Nylor — Agence Web Nouvelle-Calédonie. Tous droits réservés.</span>
+      <span class="flex items-center gap-1">Fait avec <span class="text-[var(--coral)]" aria-hidden="true">♥</span> en Nouvelle-Calédonie</span>
+    </div>
+  </div>
+</footer>
+
+<a href="contact.html" class="fab" data-cursor="Contact" aria-label="Aller au contact">
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+</a>
+
+</body>
+</html>
