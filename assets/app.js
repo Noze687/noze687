@@ -235,16 +235,54 @@ idle(()=>{
 });
 
 idle(()=>{
-  if(prefersReduced || isTouch) return;
-
-  /* CUSTOM CURSOR + MOUSE GLOW REMOVED — native cursor stays visible.
-     If old #cd / #cr / #mglow elements still exist in DOM (cached HTML),
-     remove them so they can never reappear. */
+  /* Clean any legacy cursor nodes from cached HTML */
   ['cd','cr','mglow'].forEach(id=>{ const el=document.getElementById(id); if(el) el.remove(); });
-
-  /* Belt-and-suspenders: make sure no class ever hides the cursor. */
   document.documentElement.classList.remove('cc-active');
-  document.body.classList.remove('cc-active');
+
+  /* ── CUSTOM CURSOR (Partie 2) ──────────────
+     Black dot + black ring outline. Desktop only.
+     Disabled on touch + respects prefers-reduced-motion. */
+  if(!isTouch){
+    const dot = document.createElement('div');
+    dot.id = 'cursor-dot';
+    dot.setAttribute('aria-hidden','true');
+    const ring = document.createElement('div');
+    ring.id = 'cursor-ring';
+    ring.setAttribute('aria-hidden','true');
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    document.body.classList.add('has-cursor');
+
+    let mx=0, my=0, rx=0, ry=0;
+    document.addEventListener('mousemove', e=>{
+      mx=e.clientX; my=e.clientY;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    }, {passive:true});
+
+    (function lr(){
+      if(prefersReduced){ rx=mx; ry=my; }
+      else { rx += (mx-rx)*.18; ry += (my-ry)*.18; }
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+      requestAnimationFrame(lr);
+    })();
+
+    const hoverSel = 'a, button, [role="button"], input, textarea, select, .svc-card, .pcard, .pcard-feat, .fb, .testi, .f-tab, .show-card';
+    function attach(el){
+      el.addEventListener('mouseenter', ()=> ring.classList.add('hov'));
+      el.addEventListener('mouseleave', ()=> ring.classList.remove('hov'));
+    }
+    document.querySelectorAll(hoverSel).forEach(attach);
+    // Re-attach for nodes added later (e.g. services.js injection)
+    new MutationObserver(muts=>{
+      muts.forEach(m=>m.addedNodes.forEach(n=>{
+        if(n.nodeType !== 1) return;
+        if(n.matches && n.matches(hoverSel)) attach(n);
+        if(n.querySelectorAll) n.querySelectorAll(hoverSel).forEach(attach);
+      }));
+    }).observe(document.body, {childList:true, subtree:true});
+  }
+
+  if(prefersReduced || isTouch) return;
 
   /* ── MAGNETIC BUTTONS ─────────────────────── */
   document.querySelectorAll('.mag').forEach(btn=>{
