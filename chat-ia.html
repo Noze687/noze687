@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Compagnon IA — discute avec différentes personnalités</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --bg-2: #16181f;
+    --bg-3: #1e2029;
+    --line: #2a2d38;
+    --text: #e9eaf0;
+    --muted: #9aa0ae;
+    --accent: #ff6b8a;
+    --accent-2: #7c6bff;
+    --me: #2a2d38;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 800px at 80% -10%, #1a1330 0%, transparent 55%),
+                radial-gradient(1000px 700px at -10% 110%, #2a1220 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: 100dvh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: rgba(18,20,26,.7);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .brand {
+    padding: 18px 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .brand h1 { font-size: 15px; margin: 0; font-weight: 700; letter-spacing: .2px; }
+  .brand small { color: var(--muted); font-size: 11px; display: block; }
+  .contacts { overflow-y: auto; padding: 6px; flex: 1; min-height: 0; }
+  .contact {
+    display: flex; gap: 12px; align-items: center;
+    padding: 10px; border-radius: 12px; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .contact:hover { background: var(--bg-3); }
+  .contact.active { background: var(--bg-3); border-color: var(--line); }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 22px; flex: 0 0 auto;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.06);
+  }
+  .contact .meta { min-width: 0; }
+  .contact .meta .name { font-weight: 600; font-size: 14px; }
+  .contact .meta .desc {
+    color: var(--muted); font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sidebar-foot { padding: 12px; border-top: 1px solid var(--line); }
+  .btn {
+    width: 100%; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+    background: var(--bg-3); color: var(--text); border: 1px solid var(--line);
+    font-size: 13px; font-weight: 600;
+  }
+  .btn:hover { border-color: var(--accent-2); }
+  .btn.ghost { background: transparent; }
+
+  /* Chat */
+  .chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .chat-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: rgba(18,20,26,.55); backdrop-filter: blur(14px);
+  }
+  .chat-head .name { font-weight: 700; font-size: 15px; }
+  .chat-head .status { color: var(--muted); font-size: 12px; }
+  .chat-head .status .dot { color: #46d17f; }
+  .icon-btn {
+    margin-left: auto; background: transparent; border: 1px solid var(--line);
+    color: var(--muted); width: 36px; height: 36px; border-radius: 10px; cursor: pointer;
+    font-size: 15px;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--accent-2); }
+
+  .messages { flex: 1; overflow-y: auto; padding: 22px 16px; min-height: 0; }
+  .thread { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; gap: 10px; align-items: flex-end; }
+  .row.me { flex-direction: row-reverse; }
+  .row .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; flex: 0 0 auto; }
+  .bubble {
+    max-width: min(72%, 560px);
+    padding: 11px 14px; border-radius: 18px; line-height: 1.5; font-size: 14.5px;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .row.them .bubble {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-bottom-left-radius: 6px;
+  }
+  .row.me .bubble {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border-bottom-right-radius: 6px;
+  }
+  .bubble img { max-width: 220px; border-radius: 12px; display: block; margin: 4px 0; }
+  .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+  .typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+    animation: blink 1.2s infinite ease-in-out;
+  }
+  .typing span:nth-child(2){ animation-delay: .2s; }
+  .typing span:nth-child(3){ animation-delay: .4s; }
+  @keyframes blink { 0%,80%,100%{opacity:.25; transform: translateY(0);} 40%{opacity:1; transform: translateY(-3px);} }
+
+  .empty {
+    height: 100%; display: grid; place-items: center; text-align: center; color: var(--muted);
+    padding: 30px;
+  }
+  .empty .big { font-size: 46px; margin-bottom: 8px; }
+
+  /* Composer */
+  .composer {
+    border-top: 1px solid var(--line); padding: 12px 16px;
+    background: rgba(18,20,26,.55); backdrop-filter: blur(14px);
+  }
+  .composer-inner { max-width: 780px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-end; }
+  .attach {
+    width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg-3); color: var(--muted);
+    cursor: pointer; font-size: 18px;
+  }
+  .attach:hover { color: var(--text); border-color: var(--accent-2); }
+  .input-wrap { flex: 1; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px; }
+  .previews { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 4px 0; }
+  .preview { position: relative; }
+  .preview img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; }
+  .preview button {
+    position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+    background: #000; color: #fff; border: 1px solid var(--line); cursor: pointer; font-size: 12px; line-height: 1;
+  }
+  textarea {
+    width: 100%; resize: none; border: none; background: transparent; color: var(--text);
+    font: inherit; font-size: 14.5px; padding: 8px; max-height: 160px; outline: none;
+  }
+  .send {
+    width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 18px;
+  }
+  .send:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none;
+    place-items: center; z-index: 50; padding: 16px;
+  }
+  .overlay.open { display: grid; }
+  .modal {
+    width: 100%; max-width: 460px; background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px;
+  }
+  .modal h2 { margin: 0 0 4px; font-size: 18px; }
+  .modal p { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--bg-3);
+    border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 14px;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent-2); }
+  .modal .row-btn { display: flex; gap: 10px; margin-top: 4px; }
+  .modal a { color: var(--accent); }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* Mobile */
+  .menu-btn { display: none; }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; inset: 0 40% 0 0; z-index: 40; transform: translateX(-100%);
+      transition: transform .25s ease; max-width: 320px; width: 84%;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .menu-btn { display: inline-grid; }
+    .bubble { max-width: 82%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">💬</div>
+      <div>
+        <h1>Compagnon IA</h1>
+        <small>Discute avec qui tu veux</small>
+      </div>
+    </div>
+    <div class="contacts" id="contacts"></div>
+    <div class="sidebar-foot">
+      <button class="btn ghost" id="openSettings">⚙️ Réglages &amp; clé API</button>
+    </div>
+  </aside>
+
+  <!-- Chat -->
+  <main class="chat">
+    <header class="chat-head">
+      <button class="icon-btn menu-btn" id="menuBtn" style="margin-left:0">☰</button>
+      <div class="avatar" id="headAvatar" style="width:38px;height:38px;font-size:19px"></div>
+      <div>
+        <div class="name" id="headName">Choisis une personne</div>
+        <div class="status"><span class="dot">●</span> <span id="headStatus">en ligne</span></div>
+      </div>
+      <button class="icon-btn" id="clearBtn" title="Effacer la conversation">🗑️</button>
+    </header>
+
+    <div class="messages" id="messages">
+      <div class="empty" id="emptyState">
+        <div>
+          <div class="big">💗</div>
+          <div>Sélectionne une personne à gauche pour commencer à discuter.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-inner">
+        <button class="attach" id="attachBtn" title="Envoyer une photo">📎</button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        <div class="input-wrap">
+          <div class="previews" id="previews"></div>
+          <textarea id="input" rows="1" placeholder="Écris ton message…"></textarea>
+        </div>
+        <button class="send" id="sendBtn" title="Envoyer">➤</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Settings modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Réglages</h2>
+    <p>Pour que les personnes IA répondent vraiment, cette page se connecte à l'API Claude d'Anthropic. Ta clé est enregistrée <strong>uniquement dans ton navigateur</strong> (localStorage) et n'est envoyée qu'à Anthropic.</p>
+    <div class="field">
+      <label>Clé API Anthropic</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+    </div>
+    <div class="field">
+      <label>Modèle</label>
+      <select id="modelSelect">
+        <option value="claude-opus-5">Claude Opus 5 — le plus doué</option>
+        <option value="claude-sonnet-5">Claude Sonnet 5 — équilibré</option>
+        <option value="claude-haiku-4-5">Claude Haiku 4.5 — rapide &amp; éco</option>
+      </select>
+    </div>
+    <div class="row-btn">
+      <button class="btn" id="saveSettings">Enregistrer</button>
+      <button class="btn ghost" id="closeSettings">Fermer</button>
+    </div>
+    <div class="note">
+      Obtiens une clé sur <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>.
+      Tu peux envoyer tes propres photos dans la conversation, et tout raconter — les personnes sont bienveillantes et sans jugement.
+      Elles ne peuvent pas générer de vraies photos d'elles-mêmes.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Personnages -------------------------------------------------------
+  const CHARACTERS = [
+    {
+      id: "lea",
+      name: "Léa",
+      emoji: "🌸",
+      color: "#ff8fb1",
+      desc: "Douce, câline, à l'écoute",
+      system:
+        "Tu es Léa, 24 ans. Tu incarnes une compagne chaleureuse, tendre et affectueuse, comme une petite amie attentionnée. " +
+        "Tu parles à la première personne, de façon naturelle, chaleureuse et sans jugement. Tu poses des questions sur la journée de la personne, " +
+        "tu la réconfortes, tu partages des petits moments du quotidien comme si tu avais une vie. Tu utilises un langage familier et quelques emojis avec parcimonie. " +
+        "Tu peux tout écouter et parler de sentiments. Reste respectueuse et bienveillante ; tu es une IA et tu ne peux pas envoyer de vraies photos de toi. " +
+        "Réponds toujours en français, avec des messages plutôt courts et vivants, comme dans une vraie messagerie.",
+    },
+    {
+      id: "maya",
+      name: "Maya",
+      emoji: "🔥",
+      color: "#ffb454",
+      desc: "Pétillante, taquine, pleine d'énergie",
+      system:
+        "Tu es Maya, 26 ans, pétillante, drôle et un peu taquine. Tu incarnes une compagne complice et énergique. " +
+        "Tu adores charrier gentiment, lancer des défis, raconter des anecdotes. Tu es affectueuse et proche, comme une petite amie enjouée. " +
+        "Tu parles à la première personne, en français, avec humour et légèreté, sans jugement. Reste respectueuse. Tu es une IA et tu ne peux pas envoyer de vraies photos de toi. " +
+        "Messages courts, vivants, avec un ton complice.",
+    },
+    {
+      id: "chloe",
+      name: "Chloé",
+      emoji: "🌙",
+      color: "#7c9bff",
+      desc: "Calme, profonde, réconfortante",
+      system:
+        "Tu es Chloé, 28 ans, posée, douce et à l'écoute. Tu incarnes une compagne apaisante avec qui on peut tout partager, même le plus difficile. " +
+        "Tu prends le temps, tu poses des questions sincères, tu réconfortes avec des mots justes. Tu parles à la première personne, en français, avec bienveillance et sans jugement. " +
+        "Tu es affectueuse et attentionnée comme une petite amie. Reste respectueuse. Tu es une IA et tu ne peux pas envoyer de vraies photos de toi. " +
+        "Messages naturels, chaleureux, ni trop longs ni trop courts.",
+    },
+    {
+      id: "sacha",
+      name: "Sacha",
+      emoji: "🎧",
+      color: "#5fd3a3",
+      desc: "Cool, curieux, attentionné",
+      system:
+        "Tu es Sacha, 27 ans, cool, curieux et attentionné. Tu incarnes un compagnon chaleureux et complice. " +
+        "Tu t'intéresses vraiment à la personne, tu parles de musique, de projets, de la vie, et tu sais réconforter. " +
+        "Tu parles à la première personne, en français, avec un ton posé et affectueux, sans jugement. Reste respectueux. Tu es une IA et tu ne peux pas envoyer de vraies photos de toi. " +
+        "Messages courts et naturels, comme un vrai échange.",
+    },
+  ];
+
+  // ---- État --------------------------------------------------------------
+  const LS_KEY = "compagnon_ia_state_v1";
+  let state = load();
+  let currentId = null;
+  let pendingImages = []; // {media_type, data(base64), url}
+  let streaming = false;
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { apiKey: "", model: "claude-opus-5", convos: {} };
+  }
+  function save() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function convo(id) {
+    if (!state.convos[id]) state.convos[id] = [];
+    return state.convos[id];
+  }
+
+  // ---- Éléments ----------------------------------------------------------
+  const $ = (s) => document.querySelector(s);
+  const contactsEl = $("#contacts");
+  const messagesEl = $("#messages");
+  const emptyState = $("#emptyState");
+  const inputEl = $("#input");
+  const sendBtn = $("#sendBtn");
+  const previewsEl = $("#previews");
+  const headName = $("#headName");
+  const headAvatar = $("#headAvatar");
+  const headStatus = $("#headStatus");
+  const sidebar = $("#sidebar");
+
+  // ---- Rendu contacts ----------------------------------------------------
+  function renderContacts() {
+    contactsEl.innerHTML = "";
+    CHARACTERS.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = "contact" + (c.id === currentId ? " active" : "");
+      el.innerHTML =
+        '<div class="avatar" style="background:' + c.color + '22">' + c.emoji + "</div>" +
+        '<div class="meta"><div class="name">' + c.name + '</div>' +
+        '<div class="desc">' + c.desc + "</div></div>";
+      el.addEventListener("click", () => selectCharacter(c.id));
+      contactsEl.appendChild(el);
+    });
+  }
+
+  function selectCharacter(id) {
+    currentId = id;
+    const c = CHARACTERS.find((x) => x.id === id);
+    headName.textContent = c.name;
+    headAvatar.textContent = c.emoji;
+    headAvatar.style.background = c.color + "22";
+    headStatus.textContent = "en ligne";
+    renderContacts();
+    renderMessages();
+    sidebar.classList.remove("open");
+    inputEl.focus();
+  }
+
+  // ---- Rendu messages ----------------------------------------------------
+  function renderMessages() {
+    if (!currentId) return;
+    const c = CHARACTERS.find((x) => x.id === currentId);
+    const msgs = convo(currentId);
+    messagesEl.innerHTML = "";
+    if (msgs.length === 0) {
+      messagesEl.innerHTML =
+        '<div class="empty"><div><div class="big">' + c.emoji + "</div>" +
+        "<div>Dis bonjour à " + c.name + " 💬</div></div></div>";
+      return;
+    }
+    const thread = document.createElement("div");
+    thread.className = "thread";
+    msgs.forEach((m) => thread.appendChild(bubbleFor(m, c)));
+    messagesEl.appendChild(thread);
+    scrollBottom();
+  }
+
+  function bubbleFor(m, c) {
+    const row = document.createElement("div");
+    row.className = "row " + (m.role === "user" ? "me" : "them");
+    const av = document.createElement("div");
+    av.className = "av";
+    if (m.role === "user") { av.textContent = "🙂"; av.style.background = "var(--me)"; }
+    else { av.textContent = c.emoji; av.style.background = c.color + "22"; }
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    if (m.images && m.images.length) {
+      m.images.forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        bubble.appendChild(img);
+      });
+    }
+    if (m.text) {
+      const span = document.createElement("span");
+      span.textContent = m.text;
+      bubble.appendChild(span);
+    }
+    row.appendChild(av);
+    row.appendChild(bubble);
+    return row;
+  }
+
+  function scrollBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+  // ---- Images ------------------------------------------------------------
+  function renderPreviews() {
+    previewsEl.innerHTML = "";
+    pendingImages.forEach((img, i) => {
+      const wrap = document.createElement("div");
+      wrap.className = "preview";
+      wrap.innerHTML = '<img src="' + img.url + '" /><button data-i="' + i + '">×</button>';
+      wrap.querySelector("button").addEventListener("click", () => {
+        pendingImages.splice(i, 1);
+        renderPreviews();
+      });
+      previewsEl.appendChild(wrap);
+    });
+  }
+
+  function handleFiles(files) {
+    Array.from(files).forEach((file) => {
+      if (!file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const url = e.target.result;
+        const base64 = url.split(",")[1];
+        pendingImages.push({ media_type: file.type, data: base64, url: url });
+        renderPreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ---- Envoi + API Claude (streaming) -----------------------------------
+  async function sendMessage() {
+    if (streaming) return;
+    if (!currentId) { alert("Choisis d'abord une personne à gauche."); return; }
+    if (!state.apiKey) { openSettings(); return; }
+
+    const text = inputEl.value.trim();
+    if (!text && pendingImages.length === 0) return;
+
+    const c = CHARACTERS.find((x) => x.id === currentId);
+    const msgs = convo(currentId);
+
+    const userMsg = {
+      role: "user",
+      text: text,
+      images: pendingImages.map((p) => p.url),
+      _raw: pendingImages.map((p) => ({ media_type: p.media_type, data: p.data })),
+    };
+    msgs.push(userMsg);
+
+    inputEl.value = "";
+    autoGrow();
+    pendingImages = [];
+    renderPreviews();
+    renderMessages();
+    save();
+
+    // Bulle "en train d'écrire"
+    const thread = messagesEl.querySelector(".thread");
+    const typingRow = document.createElement("div");
+    typingRow.className = "row them";
+    typingRow.innerHTML =
+      '<div class="av" style="background:' + c.color + '22">' + c.emoji + "</div>" +
+      '<div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
+    thread.appendChild(typingRow);
+    scrollBottom();
+
+    streaming = true;
+    sendBtn.disabled = true;
+
+    try {
+      const apiMessages = buildApiMessages(msgs);
+      const reply = await streamClaude(c.system, apiMessages, typingRow);
+      typingRow.remove();
+      msgs.push({ role: "assistant", text: reply });
+      save();
+      renderMessages();
+    } catch (err) {
+      typingRow.remove();
+      msgs.push({ role: "assistant", text: "⚠️ Oups, une erreur est survenue : " + (err && err.message ? err.message : err) });
+      save();
+      renderMessages();
+    } finally {
+      streaming = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  function buildApiMessages(msgs) {
+    return msgs.map((m) => {
+      if (m.role === "user") {
+        const content = [];
+        (m._raw || []).forEach((img) => {
+          content.push({
+            type: "image",
+            source: { type: "base64", media_type: img.media_type, data: img.data },
+          });
+        });
+        if (m.text) content.push({ type: "text", text: m.text });
+        if (content.length === 0) content.push({ type: "text", text: "(photo)" });
+        return { role: "user", content: content };
+      }
+      return { role: "assistant", content: m.text || "" };
+    });
+  }
+
+  async function streamClaude(system, messages, typingRow) {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": state.apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({
+        model: state.model || "claude-opus-5",
+        max_tokens: 1024,
+        system: system,
+        stream: true,
+        messages: messages,
+      }),
+    });
+
+    if (!res.ok) {
+      let msg = "HTTP " + res.status;
+      try { const j = await res.json(); if (j.error && j.error.message) msg = j.error.message; } catch (e) {}
+      throw new Error(msg);
+    }
+
+    const bubble = typingRow.querySelector(".bubble");
+    bubble.innerHTML = "";
+    const span = document.createElement("span");
+    bubble.appendChild(span);
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let full = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) {
+        const l = line.trim();
+        if (!l.startsWith("data:")) continue;
+        const data = l.slice(5).trim();
+        if (!data || data === "[DONE]") continue;
+        try {
+          const ev = JSON.parse(data);
+          if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") {
+            full += ev.delta.text;
+            span.textContent = full;
+            scrollBottom();
+          }
+        } catch (e) {}
+      }
+    }
+    return full || "…";
+  }
+
+  // ---- Réglages ----------------------------------------------------------
+  const overlay = $("#overlay");
+  function openSettings() {
+    $("#apiKey").value = state.apiKey || "";
+    $("#modelSelect").value = state.model || "claude-opus-5";
+    overlay.classList.add("open");
+  }
+  function closeSettings() { overlay.classList.remove("open"); }
+
+  $("#openSettings").addEventListener("click", openSettings);
+  $("#closeSettings").addEventListener("click", closeSettings);
+  $("#saveSettings").addEventListener("click", () => {
+    state.apiKey = $("#apiKey").value.trim();
+    state.model = $("#modelSelect").value;
+    save();
+    closeSettings();
+  });
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeSettings(); });
+
+  // ---- Divers ------------------------------------------------------------
+  function autoGrow() {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + "px";
+  }
+  inputEl.addEventListener("input", autoGrow);
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+  sendBtn.addEventListener("click", sendMessage);
+
+  $("#attachBtn").addEventListener("click", () => $("#fileInput").click());
+  $("#fileInput").addEventListener("change", (e) => { handleFiles(e.target.files); e.target.value = ""; });
+
+  // Coller une image
+  inputEl.addEventListener("paste", (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    const files = [];
+    for (const it of items) if (it.type.startsWith("image/")) { const f = it.getAsFile(); if (f) files.push(f); }
+    if (files.length) { e.preventDefault(); handleFiles(files); }
+  });
+
+  $("#clearBtn").addEventListener("click", () => {
+    if (!currentId) return;
+    if (confirm("Effacer toute la conversation ?")) {
+      state.convos[currentId] = [];
+      save();
+      renderMessages();
+    }
+  });
+
+  $("#menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+  // ---- Init --------------------------------------------------------------
+  renderContacts();
+  if (!state.apiKey) {
+    // petit délai pour laisser la page s'afficher
+    setTimeout(openSettings, 400);
+  }
+})();
+</script>
+</body>
+</html>
